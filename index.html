@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#fff1f5,#ffe4e9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    position: relative;
+}
+
+/* Hearts Animation Style */
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #ffb3c1; /* Light Pink Color */
+    font-size: 20px;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+.container{
+    padding:20px;
+    width: 100%;
+    z-index: 10; /* Text hearts ke upar rahe */
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:45px;
+    margin-bottom:15px;
+    color: #e63946;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:20px;
+    color: #4b5563;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    background:#e63946;
+    color:white;
+    cursor:pointer;
+    transition: 0.3s;
+    z-index: 20;
+}
+
+#proposal, #final, #last-screen {display:none;}
+
+#yes { background:#16a34a; }
+
+#no {
+    background:#6b7280;
+    position:absolute;
+}
+
+.love-gif{
+    width:220px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    cursor:pointer;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1)}
+    to{transform:scale(1.08)}
+}
+
+.special-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    line-height: 1.4;
+    color: #d62828;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+    <h1>Hey You 💕</h1>
+    <p>I have something special to ask you…</p>
+    <button onclick="showProposal()">Tap to continue ❤️</button>
+</div>
+
+<div class="container" id="proposal">
+    <h1>Will You Be Mine? 💍</h1>
+    <p>Not just today, but always ❤️</p>
+    <button id="yes" onclick="showFinal()">YES 💖</button>
+    <button id="no">NO 🙈</button>
+</div>
+
+<div class="container" id="final">
+    <h1>I Knew It ❤️</h1>
+    <p>You just made my heart the happiest 💕</p>
+    <p style="font-size: 14px; color: #888;">(Tap the GIF for a surprise)</p>
+    <img src="love.gif" class="love-gif" onclick="showLastScreen()">
+</div>
+
+<div class="container" id="last-screen">
+    <h1 class="special-line">
+        "In a sea of people, my eyes will always search for you. <br>
+        You are my favorite notification and my happiest thought." 🌹
+    </h1>
+    <p style="margin-top: 20px;">Forever & Always ✨</p>
+</div>
+
+<script>
+const start = document.getElementById("start");
+const proposal = document.getElementById("proposal");
+const final = document.getElementById("final");
+const lastScreen = document.getElementById("last-screen");
+
+function showProposal(){
+    start.style.display="none";
+    proposal.style.display="block";
+}
+
+function showFinal(){
+    proposal.style.display="none";
+    final.style.display="block";
+}
+
+function showLastScreen(){
+    final.style.display="none";
+    lastScreen.style.display="block";
+}
+
+// "NO" button moves away logic
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo(){
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Falling Hearts Logic
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️"; // You can use "💖" or "🌸" too
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s"; // 2s to 5s
+    heart.style.opacity = Math.random();
+    heart.style.fontSize = Math.random() * 15 + 15 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+// Generate hearts every 300ms
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
